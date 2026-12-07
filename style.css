@@ -1,3 +1,51 @@
 :root {
-    color
+    color-scheme: dark;
+    --bg:#060509;
+    --ink:#f5f0f2;
+    --mute:#a79ea4;
+    --dim:#766d73;
+    --red:#ff2238;
+    --red2:#b80d20;
+    --glow:rgba(255, 34, 56,.55);
+    --glass:rgba(255, 255, 255,.04);
+    --glass2:rgba(255, 255, 255,.07);
+    --line:rgba(255, 255, 255,.9);
+    --line2:rgba(255, 255, 255,.17);
+    --green:#3ee08f;
+    --disp: 'Archive', system-ui,sans-serif;
+    --body: 'Inter', system-ui,sans-serif;
+    --ease: cubic-bezier(.2,.8,.2,1);
+}
+*, *::before, *::after {
+    box-sizing: border-box;
+    main-width: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+    background: var(--bg);
+}
+html.loading {
+    overflow: hidden;
+}
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.6 var(--body);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+}
+img {
+    display: block;
+    max-width: 100%;
+}
+a {
+    color: inherit;
+    text-decoration: none;
+}
+button {
+    font: inherit;
+    color: inherit;
 }
