@@ -151,5 +151,167 @@ button {
 .grain {
     position: fixed;
     inset: 0;
-    
+    z-index: 90;
+    pointer-events: none;
+    opacity: .06;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.cur, .cur-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 200;
+    pointer-events: none;
+    border-radius: 50%;
+    transform: translate3d(-100px,-100px,0);
+    display: none;
+}
+.fine .cur, .fine .cur-dot {
+    display: block;
+}
+.cur {
+    width: 38px;
+    height: 38px;
+    margin: -19px 0 0 -19px;
+    border: 1.5px solid rgba(255, 70, 90,.7);
+    transition: width .25s,height .25s,margin .25s,background .25s,border-color .25s;
+}
+
+.cur .big {
+    width: 66px;
+    height: 66px;
+    margin: -3px 0 0 -3px;
+    background: rgba(255, 34,56,.12);
+    border-color: var(--red);
+}
+.cur-dot {
+    width: 6px;
+    height: 6px;
+    margin: -3px 0 0 -3px;
+    background: var(--red);
+    box-shadow: 0 0 10px var(--red);
+}
+.fine body, .fine a, .fine button {
+    cursor: none;
+}
+#loader {
+    position: fixed;
+    inset: 0;
+    z-index: 150;
+    background: #050407;
+    display: grid;
+    place-items: center;
+    clip-path: inset(0 0 0 0);
+    transition: clip-path 1.05s cubic-bezier(.8,0,.2,1);
+}
+#loder.out {
+    clip-path: inset(0 100% 0);
+}
+.ld-count small {
+    font-size: .28em;
+    color: var(--red);
+    margin-left: .1em;
+    vertical-align: top;
+}
+.ld-text {
+    margin: 0;
+    padding: 0 24px;
+    max-width: 960px;
+    text-align: center;
+    font: 800 clamp(16px,2.4vw,32px)/1.32 var(--disp);
+    font-stretch: 118%;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    min-height: 2.8em;
+}
+/ld-text .hl {
+    color: var(--red);
+    text-shadow: 0 0 24px var(--glow);
+}
+.ld-text.glitch {
+    animation: glitch .3s steps(2) 2;
+}
+.ld-bar {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 2px;
+    width: calc(var(--ld,0)* 1%);
+    background: var(--red);
+    box-shadow: 0 0 14px var(--red);
+}
+.ld-meta {
+    position: absolute;
+    right: clamp(18px,3vw,40px);
+    bottom: 22px;
+    font: 600 11px var(--body);
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--dim);
+}
+.nev {
+    position: fixed;
+    top: 14px;
+    left: 50%;
+    z-index: 70;
+    width: min(1140px,calc(100% - 24px));
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 7px 7px 7px 22px;
+    border-radius: 999px;
+    background: rgba(12, 10, 14,.55);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    backdrop-filter: blur(16px) saturate(150%);
+    border: 1px solid var(--line);
+    box-shadow: 0 20px 50px -20px rgba(0, 0, 0,.85),inset 0 1px 0 rgba(255, 255, 255,.6);
+    transition: opacity .9s var(--ease) .5s,transform .5s,transform .9s var(--ease) .5s;
+}
+
+html.js:not(.ready) .nev {
+    opacity: 0;
+    transform: translate(-50%,-30px);
+}
+.logo {
+    margin-right: auto;
+    font: 800 19px/1 var(--disp);
+    font-stretch: 125%;
+    white-space: nowrap;
+    text-transform: uppercase;
+}
+.logo b,.logo i {
+    color: var(--red);
+    font-style: normal;
+}
+.links {
+    position: relative;
+    display: flex;
+    gap: 2px;
+}
+.links a {
+    position: relative;
+    z-index: 1;
+    padding: 11px 14px;
+    border-radius: 999px;
+    font: 600 11px/1 var(--body);
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--mute);
+    transition: color .25s;
+}
+.links a:hover, .links a.on {
+    color: #fff;
+}
+.pill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 0;
+    border-radius: 999px;
+    background: rgba(225,225,225,.08);
+    border: ;
 }
